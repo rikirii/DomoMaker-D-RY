@@ -7,10 +7,11 @@ const mid = require('./middleware');
 // parameter is always the URL. The last parameter is always the controller. Everything
 // in between is any of the middleware operations you want to call.
 const router = (app) =>{
+    app.get('/getDomos', mid.requiresLogin, controllers.Domo.getDomos);
+
     app.get('/login', mid.requiresSecure, mid.requiresLogout,  controllers.Account.loginPage);
     app.post('/login',  mid.requiresSecure, mid.requiresLogout, controllers.Account.login);
 
-    app.get('/signup', mid.requiresSecure, mid.requiresLogout, controllers.Account.signupPage);
     app.post('/signup', mid.requiresSecure, mid.requiresLogout, controllers.Account.signup);
 
     app.get('/logout', mid.requiresLogin, controllers.Account.logout);
